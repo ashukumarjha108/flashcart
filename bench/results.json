@@ -1,0 +1,2443 @@
+{
+  "generated_at": "2026-12-26T07:31:29.345074Z",
+  "command": "go run ./cmd/loadtest -buyers 2000 -stocks 100,2000 -runs 5 -modes service,http -db-max-conns 32 -http-conns 128 -optimistic-retries 8 -out bench -hardware Apple M4 (10-core CPU), 16 GB RAM, macOS -note Two other CPU-heavy builds ran on the same machine during this run (load average 7-12), so throughput is conservative.",
+  "environment": {
+    "hardware": "Apple M4 (10-core CPU), 16 GB RAM, macOS",
+    "note": "Two other CPU-heavy builds ran on the same machine during this run (load average 7-12), so throughput is conservative.",
+    "go_version": "go1.27.5",
+    "os_arch": "darwin/arm64",
+    "num_cpu": 10,
+    "postgres_version": "17.5",
+    "postgres_embedded": true,
+    "postgres_settings": {
+      "default_transaction_isolation": "read committed",
+      "fsync": "on",
+      "max_connections": "300",
+      "shared_buffers": "128MB",
+      "synchronous_commit": "on"
+    }
+  },
+  "params": {
+    "buyers": 2000,
+    "stocks": [
+      100,
+      2000
+    ],
+    "runs_per_cell": 5,
+    "strategies": [
+      "naive",
+      "pessimistic",
+      "optimistic",
+      "conditional"
+    ],
+    "modes": [
+      "service",
+      "http"
+    ],
+    "db_max_conns": 32,
+    "http_client_max_conns": 128,
+    "optimistic_max_retries": 8
+  },
+  "cells": [
+    {
+      "mode": "service",
+      "strategy": "naive",
+      "buyers": 2000,
+      "stock": 100,
+      "runs": [
+        {
+          "wall_ms": 2009.317,
+          "requests_per_sec": 995.3627091534572,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 1900,
+          "counter_drift_units": 1944,
+          "final_available": 44,
+          "final_reserved": 56,
+          "optimistic_retries": 0,
+          "p50_ms": 1155.391,
+          "p95_ms": 1933.136,
+          "p99_ms": 1993.24,
+          "max_ms": 2007.123
+        },
+        {
+          "wall_ms": 2179.431,
+          "requests_per_sec": 917.6706428187001,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 1900,
+          "counter_drift_units": 1937,
+          "final_available": 37,
+          "final_reserved": 63,
+          "optimistic_retries": 0,
+          "p50_ms": 1383.637,
+          "p95_ms": 2102.082,
+          "p99_ms": 2161.277,
+          "max_ms": 2173.186
+        },
+        {
+          "wall_ms": 2032.627,
+          "requests_per_sec": 983.9483584543548,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 1900,
+          "counter_drift_units": 1936,
+          "final_available": 36,
+          "final_reserved": 64,
+          "optimistic_retries": 0,
+          "p50_ms": 1119.648,
+          "p95_ms": 1944.99,
+          "p99_ms": 2012.744,
+          "max_ms": 2025.917
+        },
+        {
+          "wall_ms": 2425.419,
+          "requests_per_sec": 824.5995358123063,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 1900,
+          "counter_drift_units": 1918,
+          "final_available": 18,
+          "final_reserved": 82,
+          "optimistic_retries": 0,
+          "p50_ms": 1488.326,
+          "p95_ms": 2329.192,
+          "p99_ms": 2402.067,
+          "max_ms": 2420.348
+        },
+        {
+          "wall_ms": 1885.939,
+          "requests_per_sec": 1060.479522582639,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 1900,
+          "counter_drift_units": 1933,
+          "final_available": 33,
+          "final_reserved": 67,
+          "optimistic_retries": 0,
+          "p50_ms": 1046.104,
+          "p95_ms": 1790.695,
+          "p99_ms": 1858.384,
+          "max_ms": 1875.77
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 983.9483584543548,
+          "min": 824.5995358123063,
+          "max": 1060.479522582639
+        },
+        "p50_ms": {
+          "median": 1155.391,
+          "min": 1046.104,
+          "max": 1488.326
+        },
+        "p95_ms": {
+          "median": 1944.99,
+          "min": 1790.695,
+          "max": 2329.192
+        },
+        "p99_ms": {
+          "median": 2012.744,
+          "min": 1858.384,
+          "max": 2402.067
+        },
+        "oversold_units": {
+          "median": 1900,
+          "min": 1900,
+          "max": 1900
+        },
+        "counter_drift_units": {
+          "median": 1936,
+          "min": 1918,
+          "max": 1944
+        },
+        "ok": {
+          "median": 2000,
+          "min": 2000,
+          "max": 2000
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "service",
+      "strategy": "pessimistic",
+      "buyers": 2000,
+      "stock": 100,
+      "runs": [
+        {
+          "wall_ms": 595.355,
+          "requests_per_sec": 3359.3385835887366,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 482.602,
+          "p95_ms": 580.492,
+          "p99_ms": 588.609,
+          "max_ms": 593.879
+        },
+        {
+          "wall_ms": 502.452,
+          "requests_per_sec": 3980.473461038054,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 389.812,
+          "p95_ms": 488.307,
+          "p99_ms": 497.484,
+          "max_ms": 498.729
+        },
+        {
+          "wall_ms": 652.3,
+          "requests_per_sec": 3066.071734896633,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 526.173,
+          "p95_ms": 637.116,
+          "p99_ms": 647.088,
+          "max_ms": 648.484
+        },
+        {
+          "wall_ms": 604.185,
+          "requests_per_sec": 3310.2420941086702,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 471.942,
+          "p95_ms": 587.951,
+          "p99_ms": 597.803,
+          "max_ms": 603.704
+        },
+        {
+          "wall_ms": 582.069,
+          "requests_per_sec": 3436.0155543063956,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 470.219,
+          "p95_ms": 565.18,
+          "p99_ms": 574.229,
+          "max_ms": 576.076
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 3359.3385835887366,
+          "min": 3066.071734896633,
+          "max": 3980.473461038054
+        },
+        "p50_ms": {
+          "median": 471.942,
+          "min": 389.812,
+          "max": 526.173
+        },
+        "p95_ms": {
+          "median": 580.492,
+          "min": 488.307,
+          "max": 637.116
+        },
+        "p99_ms": {
+          "median": 588.609,
+          "min": 497.484,
+          "max": 647.088
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 100,
+          "min": 100,
+          "max": 100
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "service",
+      "strategy": "optimistic",
+      "buyers": 2000,
+      "stock": 100,
+      "runs": [
+        {
+          "wall_ms": 506.452,
+          "requests_per_sec": 3949.0363745069117,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 130,
+          "p50_ms": 430.438,
+          "p95_ms": 496.22,
+          "p99_ms": 501.902,
+          "max_ms": 502.608
+        },
+        {
+          "wall_ms": 357.234,
+          "requests_per_sec": 5598.558174200895,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 131,
+          "p50_ms": 291.09,
+          "p95_ms": 349.515,
+          "p99_ms": 354.689,
+          "max_ms": 355.318
+        },
+        {
+          "wall_ms": 500.679,
+          "requests_per_sec": 3994.57137749798,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 130,
+          "p50_ms": 424.101,
+          "p95_ms": 489.958,
+          "p99_ms": 495.414,
+          "max_ms": 496.119
+        },
+        {
+          "wall_ms": 475.124,
+          "requests_per_sec": 4209.421533168728,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 130,
+          "p50_ms": 398.991,
+          "p95_ms": 466.545,
+          "p99_ms": 472.248,
+          "max_ms": 472.754
+        },
+        {
+          "wall_ms": 462.082,
+          "requests_per_sec": 4328.234165640068,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 130,
+          "p50_ms": 372.376,
+          "p95_ms": 453.257,
+          "p99_ms": 458.21,
+          "max_ms": 458.916
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 4209.421533168728,
+          "min": 3949.0363745069117,
+          "max": 5598.558174200895
+        },
+        "p50_ms": {
+          "median": 398.991,
+          "min": 291.09,
+          "max": 430.438
+        },
+        "p95_ms": {
+          "median": 466.545,
+          "min": 349.515,
+          "max": 496.22
+        },
+        "p99_ms": {
+          "median": 472.248,
+          "min": 354.689,
+          "max": 501.902
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 100,
+          "min": 100,
+          "max": 100
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 130,
+          "min": 130,
+          "max": 131
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "service",
+      "strategy": "conditional",
+      "buyers": 2000,
+      "stock": 100,
+      "runs": [
+        {
+          "wall_ms": 446.861,
+          "requests_per_sec": 4475.663440179541,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 366.077,
+          "p95_ms": 437.133,
+          "p99_ms": 443.444,
+          "max_ms": 444.062
+        },
+        {
+          "wall_ms": 431.179,
+          "requests_per_sec": 4638.443929340608,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 350.673,
+          "p95_ms": 418.911,
+          "p99_ms": 424.879,
+          "max_ms": 425.632
+        },
+        {
+          "wall_ms": 484.337,
+          "requests_per_sec": 4129.354797438775,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 391.102,
+          "p95_ms": 473.909,
+          "p99_ms": 479.574,
+          "max_ms": 480.708
+        },
+        {
+          "wall_ms": 483.014,
+          "requests_per_sec": 4140.658869133849,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 401.544,
+          "p95_ms": 473.451,
+          "p99_ms": 479.433,
+          "max_ms": 482.237
+        },
+        {
+          "wall_ms": 320.327,
+          "requests_per_sec": 6243.608418062429,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 240.859,
+          "p95_ms": 311.627,
+          "p99_ms": 317.956,
+          "max_ms": 318.702
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 4475.663440179541,
+          "min": 4129.354797438775,
+          "max": 6243.608418062429
+        },
+        "p50_ms": {
+          "median": 366.077,
+          "min": 240.859,
+          "max": 401.544
+        },
+        "p95_ms": {
+          "median": 437.133,
+          "min": 311.627,
+          "max": 473.909
+        },
+        "p99_ms": {
+          "median": 443.444,
+          "min": 317.956,
+          "max": 479.574
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 100,
+          "min": 100,
+          "max": 100
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "service",
+      "strategy": "naive",
+      "buyers": 2000,
+      "stock": 2000,
+      "runs": [
+        {
+          "wall_ms": 1839.022,
+          "requests_per_sec": 1087.534447001088,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 1940,
+          "final_available": 1940,
+          "final_reserved": 60,
+          "optimistic_retries": 0,
+          "p50_ms": 1042.643,
+          "p95_ms": 1772.868,
+          "p99_ms": 1825.98,
+          "max_ms": 1836.03
+        },
+        {
+          "wall_ms": 1844.649,
+          "requests_per_sec": 1084.2168366061449,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 1946,
+          "final_available": 1946,
+          "final_reserved": 54,
+          "optimistic_retries": 0,
+          "p50_ms": 1084.453,
+          "p95_ms": 1754.105,
+          "p99_ms": 1822.79,
+          "max_ms": 1840.043
+        },
+        {
+          "wall_ms": 2166.923,
+          "requests_per_sec": 922.9674269072293,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 1935,
+          "final_available": 1935,
+          "final_reserved": 65,
+          "optimistic_retries": 0,
+          "p50_ms": 1327.879,
+          "p95_ms": 2079.747,
+          "p99_ms": 2148.696,
+          "max_ms": 2159.166
+        },
+        {
+          "wall_ms": 1779.66,
+          "requests_per_sec": 1123.809586924811,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 1942,
+          "final_available": 1942,
+          "final_reserved": 58,
+          "optimistic_retries": 0,
+          "p50_ms": 1003.643,
+          "p95_ms": 1713.827,
+          "p99_ms": 1766.159,
+          "max_ms": 1775.811
+        },
+        {
+          "wall_ms": 1804.823,
+          "requests_per_sec": 1108.1415994417184,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 1944,
+          "final_available": 1944,
+          "final_reserved": 56,
+          "optimistic_retries": 0,
+          "p50_ms": 953.785,
+          "p95_ms": 1713.782,
+          "p99_ms": 1788.195,
+          "max_ms": 1801.03
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 1087.534447001088,
+          "min": 922.9674269072293,
+          "max": 1123.809586924811
+        },
+        "p50_ms": {
+          "median": 1042.643,
+          "min": 953.785,
+          "max": 1327.879
+        },
+        "p95_ms": {
+          "median": 1754.105,
+          "min": 1713.782,
+          "max": 2079.747
+        },
+        "p99_ms": {
+          "median": 1822.79,
+          "min": 1766.159,
+          "max": 2148.696
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 1942,
+          "min": 1935,
+          "max": 1946
+        },
+        "ok": {
+          "median": 2000,
+          "min": 2000,
+          "max": 2000
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "service",
+      "strategy": "pessimistic",
+      "buyers": 2000,
+      "stock": 2000,
+      "runs": [
+        {
+          "wall_ms": 1656.736,
+          "requests_per_sec": 1207.1922403508065,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 970.491,
+          "p95_ms": 1593.03,
+          "p99_ms": 1642.96,
+          "max_ms": 1652.987
+        },
+        {
+          "wall_ms": 1786.919,
+          "requests_per_sec": 1119.2443382452936,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 985.463,
+          "p95_ms": 1720.085,
+          "p99_ms": 1771.058,
+          "max_ms": 1783.125
+        },
+        {
+          "wall_ms": 1511.203,
+          "requests_per_sec": 1323.4487154524054,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 860.618,
+          "p95_ms": 1444.736,
+          "p99_ms": 1495.597,
+          "max_ms": 1507.766
+        },
+        {
+          "wall_ms": 1607.255,
+          "requests_per_sec": 1244.3571963119728,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 915.13,
+          "p95_ms": 1535.332,
+          "p99_ms": 1586.886,
+          "max_ms": 1601.662
+        },
+        {
+          "wall_ms": 1717.758,
+          "requests_per_sec": 1164.3082190994835,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 974.405,
+          "p95_ms": 1651.836,
+          "p99_ms": 1704.008,
+          "max_ms": 1715.415
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 1207.1922403508065,
+          "min": 1119.2443382452936,
+          "max": 1323.4487154524054
+        },
+        "p50_ms": {
+          "median": 970.491,
+          "min": 860.618,
+          "max": 985.463
+        },
+        "p95_ms": {
+          "median": 1593.03,
+          "min": 1444.736,
+          "max": 1720.085
+        },
+        "p99_ms": {
+          "median": 1642.96,
+          "min": 1495.597,
+          "max": 1771.058
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 2000,
+          "min": 2000,
+          "max": 2000
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "service",
+      "strategy": "optimistic",
+      "buyers": 2000,
+      "stock": 2000,
+      "runs": [
+        {
+          "wall_ms": 2434.796,
+          "requests_per_sec": 821.4239830862165,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 1999,
+          "p50_ms": 1334.462,
+          "p95_ms": 2311.989,
+          "p99_ms": 2406.439,
+          "max_ms": 2432.77
+        },
+        {
+          "wall_ms": 2382.604,
+          "requests_per_sec": 839.4173748548804,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 1999,
+          "p50_ms": 1367.661,
+          "p95_ms": 2263.779,
+          "p99_ms": 2356.146,
+          "max_ms": 2378.981
+        },
+        {
+          "wall_ms": 2481.658,
+          "requests_per_sec": 805.9126315338468,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 1999,
+          "p50_ms": 1277.169,
+          "p95_ms": 2354.142,
+          "p99_ms": 2452.572,
+          "max_ms": 2475.948
+        },
+        {
+          "wall_ms": 2506.302,
+          "requests_per_sec": 797.9881655426434,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 1999,
+          "p50_ms": 1252.735,
+          "p95_ms": 2377.566,
+          "p99_ms": 2477.833,
+          "max_ms": 2503.833
+        },
+        {
+          "wall_ms": 2478.017,
+          "requests_per_sec": 807.0966530098084,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 1999,
+          "p50_ms": 1315.053,
+          "p95_ms": 2366.241,
+          "p99_ms": 2454.983,
+          "max_ms": 2475.122
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 807.0966530098084,
+          "min": 797.9881655426434,
+          "max": 839.4173748548804
+        },
+        "p50_ms": {
+          "median": 1315.053,
+          "min": 1252.735,
+          "max": 1367.661
+        },
+        "p95_ms": {
+          "median": 2354.142,
+          "min": 2263.779,
+          "max": 2377.566
+        },
+        "p99_ms": {
+          "median": 2452.572,
+          "min": 2356.146,
+          "max": 2477.833
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 2000,
+          "min": 2000,
+          "max": 2000
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 1999,
+          "min": 1999,
+          "max": 1999
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "service",
+      "strategy": "conditional",
+      "buyers": 2000,
+      "stock": 2000,
+      "runs": [
+        {
+          "wall_ms": 1723.448,
+          "requests_per_sec": 1160.46406303379,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 954.681,
+          "p95_ms": 1637.89,
+          "p99_ms": 1705.681,
+          "max_ms": 1720.628
+        },
+        {
+          "wall_ms": 1617.814,
+          "requests_per_sec": 1236.2356105450956,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 884.287,
+          "p95_ms": 1533.23,
+          "p99_ms": 1598.08,
+          "max_ms": 1615.502
+        },
+        {
+          "wall_ms": 1694.798,
+          "requests_per_sec": 1180.0812606552265,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 928.288,
+          "p95_ms": 1613.326,
+          "p99_ms": 1676.837,
+          "max_ms": 1691.407
+        },
+        {
+          "wall_ms": 1706.633,
+          "requests_per_sec": 1171.8980605276358,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 913.277,
+          "p95_ms": 1632.669,
+          "p99_ms": 1691.086,
+          "max_ms": 1703.683
+        },
+        {
+          "wall_ms": 1709.656,
+          "requests_per_sec": 1169.8259479493595,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 904.882,
+          "p95_ms": 1633.849,
+          "p99_ms": 1693.378,
+          "max_ms": 1706.674
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 1171.8980605276358,
+          "min": 1160.46406303379,
+          "max": 1236.2356105450956
+        },
+        "p50_ms": {
+          "median": 913.277,
+          "min": 884.287,
+          "max": 954.681
+        },
+        "p95_ms": {
+          "median": 1632.669,
+          "min": 1533.23,
+          "max": 1637.89
+        },
+        "p99_ms": {
+          "median": 1691.086,
+          "min": 1598.08,
+          "max": 1705.681
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 2000,
+          "min": 2000,
+          "max": 2000
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "http",
+      "strategy": "naive",
+      "buyers": 2000,
+      "stock": 100,
+      "runs": [
+        {
+          "wall_ms": 1796.088,
+          "requests_per_sec": 1113.5310565994207,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 1900,
+          "counter_drift_units": 1940,
+          "final_available": 40,
+          "final_reserved": 60,
+          "optimistic_retries": 0,
+          "p50_ms": 984.366,
+          "p95_ms": 1712.119,
+          "p99_ms": 1779.229,
+          "max_ms": 1790.997
+        },
+        {
+          "wall_ms": 1737.718,
+          "requests_per_sec": 1150.934648851637,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 1900,
+          "counter_drift_units": 1940,
+          "final_available": 40,
+          "final_reserved": 60,
+          "optimistic_retries": 0,
+          "p50_ms": 917.878,
+          "p95_ms": 1655.622,
+          "p99_ms": 1717.267,
+          "max_ms": 1729.647
+        },
+        {
+          "wall_ms": 1701.092,
+          "requests_per_sec": 1175.715306647512,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 1900,
+          "counter_drift_units": 1932,
+          "final_available": 32,
+          "final_reserved": 68,
+          "optimistic_retries": 0,
+          "p50_ms": 906.849,
+          "p95_ms": 1622.873,
+          "p99_ms": 1683.523,
+          "max_ms": 1696.019
+        },
+        {
+          "wall_ms": 1774.545,
+          "requests_per_sec": 1127.0489660038031,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 1900,
+          "counter_drift_units": 1940,
+          "final_available": 40,
+          "final_reserved": 60,
+          "optimistic_retries": 0,
+          "p50_ms": 903.522,
+          "p95_ms": 1690.579,
+          "p99_ms": 1756.258,
+          "max_ms": 1769.173
+        },
+        {
+          "wall_ms": 1756.412,
+          "requests_per_sec": 1138.6843792923758,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 1900,
+          "counter_drift_units": 1939,
+          "final_available": 39,
+          "final_reserved": 61,
+          "optimistic_retries": 0,
+          "p50_ms": 948.048,
+          "p95_ms": 1675.537,
+          "p99_ms": 1742.06,
+          "max_ms": 1754.282
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 1138.6843792923758,
+          "min": 1113.5310565994207,
+          "max": 1175.715306647512
+        },
+        "p50_ms": {
+          "median": 917.878,
+          "min": 903.522,
+          "max": 984.366
+        },
+        "p95_ms": {
+          "median": 1675.537,
+          "min": 1622.873,
+          "max": 1712.119
+        },
+        "p99_ms": {
+          "median": 1742.06,
+          "min": 1683.523,
+          "max": 1779.229
+        },
+        "oversold_units": {
+          "median": 1900,
+          "min": 1900,
+          "max": 1900
+        },
+        "counter_drift_units": {
+          "median": 1940,
+          "min": 1932,
+          "max": 1940
+        },
+        "ok": {
+          "median": 2000,
+          "min": 2000,
+          "max": 2000
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "http",
+      "strategy": "pessimistic",
+      "buyers": 2000,
+      "stock": 100,
+      "runs": [
+        {
+          "wall_ms": 370.646,
+          "requests_per_sec": 5395.980668899254,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 268.862,
+          "p95_ms": 357.077,
+          "p99_ms": 365.485,
+          "max_ms": 367.097
+        },
+        {
+          "wall_ms": 419.099,
+          "requests_per_sec": 4772.131234620644,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 303.496,
+          "p95_ms": 403.971,
+          "p99_ms": 412.311,
+          "max_ms": 414.357
+        },
+        {
+          "wall_ms": 430.64,
+          "requests_per_sec": 4644.243677660463,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 324.597,
+          "p95_ms": 414.395,
+          "p99_ms": 422.82,
+          "max_ms": 425.267
+        },
+        {
+          "wall_ms": 384.268,
+          "requests_per_sec": 5204.690727518176,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 269.696,
+          "p95_ms": 364.959,
+          "p99_ms": 375.163,
+          "max_ms": 380.49
+        },
+        {
+          "wall_ms": 401.97,
+          "requests_per_sec": 4975.485880576119,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 292.413,
+          "p95_ms": 386.487,
+          "p99_ms": 393.534,
+          "max_ms": 396.315
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 4975.485880576119,
+          "min": 4644.243677660463,
+          "max": 5395.980668899254
+        },
+        "p50_ms": {
+          "median": 292.413,
+          "min": 268.862,
+          "max": 324.597
+        },
+        "p95_ms": {
+          "median": 386.487,
+          "min": 357.077,
+          "max": 414.395
+        },
+        "p99_ms": {
+          "median": 393.534,
+          "min": 365.485,
+          "max": 422.82
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 100,
+          "min": 100,
+          "max": 100
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "http",
+      "strategy": "optimistic",
+      "buyers": 2000,
+      "stock": 100,
+      "runs": [
+        {
+          "wall_ms": 360.193,
+          "requests_per_sec": 5552.568474225839,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 130,
+          "p50_ms": 282.107,
+          "p95_ms": 347.641,
+          "p99_ms": 352.989,
+          "max_ms": 354.228
+        },
+        {
+          "wall_ms": 369.404,
+          "requests_per_sec": 5414.115546700469,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 130,
+          "p50_ms": 291.681,
+          "p95_ms": 354.286,
+          "p99_ms": 359.27,
+          "max_ms": 362.573
+        },
+        {
+          "wall_ms": 378.143,
+          "requests_per_sec": 5288.992759300156,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 130,
+          "p50_ms": 289.878,
+          "p95_ms": 365.093,
+          "p99_ms": 371.316,
+          "max_ms": 372.915
+        },
+        {
+          "wall_ms": 339.427,
+          "requests_per_sec": 5892.272321676823,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 130,
+          "p50_ms": 267.851,
+          "p95_ms": 328.364,
+          "p99_ms": 334.15,
+          "max_ms": 334.883
+        },
+        {
+          "wall_ms": 355.533,
+          "requests_per_sec": 5625.352902998524,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 130,
+          "p50_ms": 277.604,
+          "p95_ms": 341.361,
+          "p99_ms": 347.907,
+          "max_ms": 350.62
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 5552.568474225839,
+          "min": 5288.992759300156,
+          "max": 5892.272321676823
+        },
+        "p50_ms": {
+          "median": 282.107,
+          "min": 267.851,
+          "max": 291.681
+        },
+        "p95_ms": {
+          "median": 347.641,
+          "min": 328.364,
+          "max": 365.093
+        },
+        "p99_ms": {
+          "median": 352.989,
+          "min": 334.15,
+          "max": 371.316
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 100,
+          "min": 100,
+          "max": 100
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 130,
+          "min": 130,
+          "max": 130
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "http",
+      "strategy": "conditional",
+      "buyers": 2000,
+      "stock": 100,
+      "runs": [
+        {
+          "wall_ms": 398.966,
+          "requests_per_sec": 5012.946460593862,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 302.936,
+          "p95_ms": 384.233,
+          "p99_ms": 390.905,
+          "max_ms": 391.743
+        },
+        {
+          "wall_ms": 397.348,
+          "requests_per_sec": 5033.365449728258,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 299.565,
+          "p95_ms": 384.133,
+          "p99_ms": 392.299,
+          "max_ms": 397.17
+        },
+        {
+          "wall_ms": 342.635,
+          "requests_per_sec": 5837.103934658385,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 257.852,
+          "p95_ms": 330.848,
+          "p99_ms": 336.583,
+          "max_ms": 339.839
+        },
+        {
+          "wall_ms": 373.921,
+          "requests_per_sec": 5348.712665149861,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 280.871,
+          "p95_ms": 358.804,
+          "p99_ms": 365.231,
+          "max_ms": 366.485
+        },
+        {
+          "wall_ms": 367.902,
+          "requests_per_sec": 5436.221065288675,
+          "ok": 100,
+          "out_of_stock": 1900,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 100,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 100,
+          "optimistic_retries": 0,
+          "p50_ms": 275.964,
+          "p95_ms": 358.024,
+          "p99_ms": 363.669,
+          "max_ms": 364.574
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 5348.712665149861,
+          "min": 5012.946460593862,
+          "max": 5837.103934658385
+        },
+        "p50_ms": {
+          "median": 280.871,
+          "min": 257.852,
+          "max": 302.936
+        },
+        "p95_ms": {
+          "median": 358.804,
+          "min": 330.848,
+          "max": 384.233
+        },
+        "p99_ms": {
+          "median": 365.231,
+          "min": 336.583,
+          "max": 392.299
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 100,
+          "min": 100,
+          "max": 100
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "http",
+      "strategy": "naive",
+      "buyers": 2000,
+      "stock": 2000,
+      "runs": [
+        {
+          "wall_ms": 1720.055,
+          "requests_per_sec": 1162.7535166026669,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 1937,
+          "final_available": 1937,
+          "final_reserved": 63,
+          "optimistic_retries": 0,
+          "p50_ms": 899.051,
+          "p95_ms": 1639.156,
+          "p99_ms": 1703.49,
+          "max_ms": 1717.959
+        },
+        {
+          "wall_ms": 1543.385,
+          "requests_per_sec": 1295.8526317511594,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 1945,
+          "final_available": 1945,
+          "final_reserved": 55,
+          "optimistic_retries": 0,
+          "p50_ms": 821.935,
+          "p95_ms": 1461.352,
+          "p99_ms": 1524.387,
+          "max_ms": 1538.868
+        },
+        {
+          "wall_ms": 1723.845,
+          "requests_per_sec": 1160.1969768272854,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 1942,
+          "final_available": 1942,
+          "final_reserved": 58,
+          "optimistic_retries": 0,
+          "p50_ms": 924.438,
+          "p95_ms": 1646.901,
+          "p99_ms": 1706.741,
+          "max_ms": 1717.895
+        },
+        {
+          "wall_ms": 1745.122,
+          "requests_per_sec": 1146.0514062034422,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 1921,
+          "final_available": 1921,
+          "final_reserved": 79,
+          "optimistic_retries": 0,
+          "p50_ms": 931.63,
+          "p95_ms": 1660.374,
+          "p99_ms": 1724.537,
+          "max_ms": 1736.104
+        },
+        {
+          "wall_ms": 1714.187,
+          "requests_per_sec": 1166.733369202295,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 1950,
+          "final_available": 1950,
+          "final_reserved": 50,
+          "optimistic_retries": 0,
+          "p50_ms": 938.886,
+          "p95_ms": 1638.63,
+          "p99_ms": 1699.421,
+          "max_ms": 1711.475
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 1162.7535166026669,
+          "min": 1146.0514062034422,
+          "max": 1295.8526317511594
+        },
+        "p50_ms": {
+          "median": 924.438,
+          "min": 821.935,
+          "max": 938.886
+        },
+        "p95_ms": {
+          "median": 1639.156,
+          "min": 1461.352,
+          "max": 1660.374
+        },
+        "p99_ms": {
+          "median": 1703.49,
+          "min": 1524.387,
+          "max": 1724.537
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 1942,
+          "min": 1921,
+          "max": 1950
+        },
+        "ok": {
+          "median": 2000,
+          "min": 2000,
+          "max": 2000
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "http",
+      "strategy": "pessimistic",
+      "buyers": 2000,
+      "stock": 2000,
+      "runs": [
+        {
+          "wall_ms": 1652.634,
+          "requests_per_sec": 1210.1892484023099,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 915.124,
+          "p95_ms": 1585.748,
+          "p99_ms": 1636.339,
+          "max_ms": 1648.298
+        },
+        {
+          "wall_ms": 1626.811,
+          "requests_per_sec": 1229.3984514958129,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 880.778,
+          "p95_ms": 1531.803,
+          "p99_ms": 1607.512,
+          "max_ms": 1621.945
+        },
+        {
+          "wall_ms": 1723.142,
+          "requests_per_sec": 1160.669887914817,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 962.304,
+          "p95_ms": 1656.728,
+          "p99_ms": 1707.223,
+          "max_ms": 1720.642
+        },
+        {
+          "wall_ms": 1696.183,
+          "requests_per_sec": 1179.1178520817548,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 929.112,
+          "p95_ms": 1609.78,
+          "p99_ms": 1675.798,
+          "max_ms": 1691.94
+        },
+        {
+          "wall_ms": 1744.429,
+          "requests_per_sec": 1146.5066372702365,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 954.901,
+          "p95_ms": 1678.604,
+          "p99_ms": 1729.981,
+          "max_ms": 1740.147
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 1179.1178520817548,
+          "min": 1146.5066372702365,
+          "max": 1229.3984514958129
+        },
+        "p50_ms": {
+          "median": 929.112,
+          "min": 880.778,
+          "max": 962.304
+        },
+        "p95_ms": {
+          "median": 1609.78,
+          "min": 1531.803,
+          "max": 1678.604
+        },
+        "p99_ms": {
+          "median": 1675.798,
+          "min": 1607.512,
+          "max": 1729.981
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 2000,
+          "min": 2000,
+          "max": 2000
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "http",
+      "strategy": "optimistic",
+      "buyers": 2000,
+      "stock": 2000,
+      "runs": [
+        {
+          "wall_ms": 2423.511,
+          "requests_per_sec": 825.2488316375648,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 1999,
+          "p50_ms": 1280.92,
+          "p95_ms": 2297.423,
+          "p99_ms": 2394.166,
+          "max_ms": 2417.505
+        },
+        {
+          "wall_ms": 2375.926,
+          "requests_per_sec": 841.7770289523872,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 1999,
+          "p50_ms": 1239.322,
+          "p95_ms": 2236.649,
+          "p99_ms": 2344.255,
+          "max_ms": 2370.307
+        },
+        {
+          "wall_ms": 2486.707,
+          "requests_per_sec": 804.2763644534851,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 1999,
+          "p50_ms": 1297.048,
+          "p95_ms": 2364.721,
+          "p99_ms": 2457.531,
+          "max_ms": 2480.265
+        },
+        {
+          "wall_ms": 2588.032,
+          "requests_per_sec": 772.7878224094945,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 2006,
+          "p50_ms": 1342.748,
+          "p95_ms": 2457.235,
+          "p99_ms": 2559.419,
+          "max_ms": 2586.064
+        },
+        {
+          "wall_ms": 2693.219,
+          "requests_per_sec": 742.6057353616034,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 2000,
+          "p50_ms": 1442.143,
+          "p95_ms": 2557.873,
+          "p99_ms": 2661.258,
+          "max_ms": 2685.169
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 804.2763644534851,
+          "min": 742.6057353616034,
+          "max": 841.7770289523872
+        },
+        "p50_ms": {
+          "median": 1297.048,
+          "min": 1239.322,
+          "max": 1442.143
+        },
+        "p95_ms": {
+          "median": 2364.721,
+          "min": 2236.649,
+          "max": 2557.873
+        },
+        "p99_ms": {
+          "median": 2457.531,
+          "min": 2344.255,
+          "max": 2661.258
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 2000,
+          "min": 2000,
+          "max": 2000
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 1999,
+          "min": 1999,
+          "max": 2006
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "mode": "http",
+      "strategy": "conditional",
+      "buyers": 2000,
+      "stock": 2000,
+      "runs": [
+        {
+          "wall_ms": 2047.45,
+          "requests_per_sec": 976.8247912884525,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 1120.294,
+          "p95_ms": 1944.753,
+          "p99_ms": 2024.437,
+          "max_ms": 2039.571
+        },
+        {
+          "wall_ms": 2205.425,
+          "requests_per_sec": 906.8545336747112,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 1169.694,
+          "p95_ms": 2093.406,
+          "p99_ms": 2181.371,
+          "max_ms": 2197.59
+        },
+        {
+          "wall_ms": 2055.869,
+          "requests_per_sec": 972.8244136403722,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 1101.797,
+          "p95_ms": 1969.445,
+          "p99_ms": 2035.527,
+          "max_ms": 2047.144
+        },
+        {
+          "wall_ms": 1926.156,
+          "requests_per_sec": 1038.3374749647294,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 980.713,
+          "p95_ms": 1836.061,
+          "p99_ms": 1905.601,
+          "max_ms": 1922.969
+        },
+        {
+          "wall_ms": 1844.502,
+          "requests_per_sec": 1084.3030483198097,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 0,
+          "p50_ms": 971.561,
+          "p95_ms": 1764.856,
+          "p99_ms": 1829.558,
+          "max_ms": 1842.72
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 976.8247912884525,
+          "min": 906.8545336747112,
+          "max": 1084.3030483198097
+        },
+        "p50_ms": {
+          "median": 1101.797,
+          "min": 971.561,
+          "max": 1169.694
+        },
+        "p95_ms": {
+          "median": 1944.753,
+          "min": 1764.856,
+          "max": 2093.406
+        },
+        "p99_ms": {
+          "median": 2024.437,
+          "min": 1829.558,
+          "max": 2181.371
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 2000,
+          "min": 2000,
+          "max": 2000
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  ]
+}

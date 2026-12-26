@@ -1,0 +1,152 @@
+{
+  "generated_at": "2026-12-26T07:41:12.374891Z",
+  "command": "go run ./cmd/loadtest -buyers 2000 -stocks 2000 -runs 3 -strategies optimistic -modes service -optimistic-retries 1 -out bench/optimistic-retry-limit-1 -hardware Apple M4 (10-core CPU), 16 GB RAM, macOS -note Check: does any optimistic checkout need more than one retry? Other builds were running on the machine.",
+  "environment": {
+    "hardware": "Apple M4 (10-core CPU), 16 GB RAM, macOS",
+    "note": "Check: does any optimistic checkout need more than one retry? Other builds were running on the machine.",
+    "go_version": "go1.27.5",
+    "os_arch": "darwin/arm64",
+    "num_cpu": 10,
+    "postgres_version": "17.5",
+    "postgres_embedded": true,
+    "postgres_settings": {
+      "default_transaction_isolation": "read committed",
+      "fsync": "on",
+      "max_connections": "300",
+      "shared_buffers": "128MB",
+      "synchronous_commit": "on"
+    }
+  },
+  "params": {
+    "buyers": 2000,
+    "stocks": [
+      2000
+    ],
+    "runs_per_cell": 3,
+    "strategies": [
+      "optimistic"
+    ],
+    "modes": [
+      "service"
+    ],
+    "db_max_conns": 32,
+    "http_client_max_conns": 128,
+    "optimistic_max_retries": 1
+  },
+  "cells": [
+    {
+      "mode": "service",
+      "strategy": "optimistic",
+      "buyers": 2000,
+      "stock": 2000,
+      "runs": [
+        {
+          "wall_ms": 2602.151,
+          "requests_per_sec": 768.5948063959122,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 1999,
+          "p50_ms": 1318.29,
+          "p95_ms": 2471.708,
+          "p99_ms": 2571.768,
+          "max_ms": 2599.873
+        },
+        {
+          "wall_ms": 2717.323,
+          "requests_per_sec": 736.0182410756928,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 1999,
+          "p50_ms": 1395.71,
+          "p95_ms": 2572.097,
+          "p99_ms": 2683.897,
+          "max_ms": 2714.095
+        },
+        {
+          "wall_ms": 2730.757,
+          "requests_per_sec": 732.3974118357161,
+          "ok": 2000,
+          "out_of_stock": 0,
+          "gave_up_after_retries": 0,
+          "errors": 0,
+          "units_ordered": 2000,
+          "oversold_units": 0,
+          "counter_drift_units": 0,
+          "final_available": 0,
+          "final_reserved": 2000,
+          "optimistic_retries": 1999,
+          "p50_ms": 1433.596,
+          "p95_ms": 2596.017,
+          "p99_ms": 2701.326,
+          "max_ms": 2727.285
+        }
+      ],
+      "summary": {
+        "requests_per_sec": {
+          "median": 736.0182410756928,
+          "min": 732.3974118357161,
+          "max": 768.5948063959122
+        },
+        "p50_ms": {
+          "median": 1395.71,
+          "min": 1318.29,
+          "max": 1433.596
+        },
+        "p95_ms": {
+          "median": 2572.097,
+          "min": 2471.708,
+          "max": 2596.017
+        },
+        "p99_ms": {
+          "median": 2683.897,
+          "min": 2571.768,
+          "max": 2701.326
+        },
+        "oversold_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "counter_drift_units": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ok": {
+          "median": 2000,
+          "min": 2000,
+          "max": 2000
+        },
+        "gave_up_after_retries": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "optimistic_retries": {
+          "median": 1999,
+          "min": 1999,
+          "max": 1999
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  ]
+}
