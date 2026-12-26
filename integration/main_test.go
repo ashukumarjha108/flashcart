@@ -50,7 +50,7 @@ func newEnv(t *testing.T, strategy inventory.Strategy, ttl time.Duration) *env {
 	if err != nil {
 		t.Fatal(err)
 	}
-	pool, err := store.Connect(ctx, url, 40)
+	pool, err := store.Connect(ctx, url, 20) // CI postgres defaults to max_connections=100
 	if err != nil {
 		drop()
 		t.Fatal(err)
